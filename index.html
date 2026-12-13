@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>IMAZIGHN — Wear Your Roots</title>
+
+  <meta name="description" content="Discover IMAZIGHN. Contemporary Amazigh streetwear, designed to represent identity, culture and heritage.">
+  <meta name="theme-color" content="#f5f5f2">
+  <meta name="robots" content="index,follow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- GRAIN OVERLAY -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- NAVIGATION -->
+  <nav class="nav" id="nav">
+
+    <a href="#home" class="logo" aria-label="IMAZIGHN Home">
+      <span class="logo-dot"></span>
+      IMAZIGHN
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#story">Our identity</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <a href="#collection" class="nav-cta">
+      Shop collection
+      <svg width="12" height="12" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round">
+        <line x1="7" y1="17" x2="17" y2="7"/>
+        <polyline points="7 7 17 7 17 17"/>
+      </svg>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Open navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
+
+  </nav>
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+      <div class="hero-content">
+
+        <h1 class="small-team" id="smallTeam">
+          <span class="word"><span>Wear</span></span>
+          <span class="word"><span>your</span></span>
+          <span class="word"><span>roots.</span></span>
+        </h1>
+
+        <div class="big-results-wrap">
+          <div class="big-results" id="bigResults">
+            <span class="letter">A</span>
+            <span class="letter">M</span>
+            <span class="letter">A</span>
+            <span class="letter">Z</span>
+            <span class="letter">I</span>
+            <span class="letter">G</span>
+            <span class="letter">H</span>
+          </div>
+        </div>
+
+        <p class="hero-description">
+          More than clothing. A symbol of identity.
+        </p>
+
+      </div>
+
+      <!-- PRODUCT IMAGE CARDS -->
+      <div class="cards-row" id="cardsRow">
+
+        <div class="card card-1" data-rot="-9" data-depth="14">
+          <img src="images/black-white-front.jpeg"
+            alt="Black IMAZIGHN hoodie with white Amazigh logo"
+            fetchpriority="high">
+        </div>
+
+        <div class="card card-2" data-rot="-5" data-depth="10">
+          <img src="images/white-black-front.jpeg"
+            alt="White IMAZIGHN hoodie with black Amazigh logo">
+        </div>
+
+        <div class="card card-3" data-rot="-2" data-depth="8">
+          <img src="images/black-color-front.jpeg"
+            alt="Black IMAZIGHN hoodie with colorful Amazigh logo">
+        </div>
+
+        <div class="card card-4" data-rot="3" data-depth="12">
+          <img src="images/white-color-front.jpeg"
+            alt="White IMAZIGHN hoodie with colorful Amazigh logo">
+        </div>
+
+        <div class="card card-5" data-rot="0" data-depth="6">
+          <img src="images/black-white-back.jpeg"
+            alt="Back view of black IMAZIGHN hoodie">
+        </div>
+
+        <div class="card card-6" data-rot="4" data-depth="11">
+          <img src="images/white-black-back.jpeg"
+            alt="Back view of white IMAZIGHN hoodie">
+        </div>
+
+        <div class="card card-7" data-rot="7" data-depth="9">
+          <img src="images/black-color-back.jpeg"
+            alt="Back view of colorful Amazigh hoodie">
+        </div>
+
+        <div class="card card-8" data-rot="-4" data-depth="13">
+          <img src="images/white-color-back.jpeg"
+            alt="Back view of white colorful Amazigh hoodie">
+        </div>
+
+      </div>
+
+      <!-- HERO BOTTOM -->
+      <div class="subline" id="subline">
+
+        <a href="#collection" class="arrow-pill">
+          Explore collection
+
+          <span class="ar">
+            <svg width="12" height="12" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round">
+              <line x1="7" y1="17" x2="17" y2="7"/>
+              <polyline points="7 7 17 7 17 17"/>
+            </svg>
+          </span>
+        </a>
+
+        <div class="subline-text">
+          AMAZIGH IDENTITY · MODERN STREETWEAR
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- 3D ROTATING HOODIE GALLERY -->
+    <section class="imz-gallery-section" id="imazighn-gallery"
+      aria-label="IMAZIGHN hoodie collection in a rotating 3D gallery">
+
+      <div class="imz-gallery-heading">
+
+        <div class="eyebrow">
+          THE COLLECTION IN MOTION
+        </div>
+
+        <h2>
+          Four designs.<br>
+          <em>One identity.</em>
+        </h2>
+
+        <p>
+          Explore the IMAZIGHN hoodies from every angle.
+        </p>
+
+      </div>
+
+      <div class="imz-gallery-scene">
+
+        <div class="imz-gallery-track">
+
+          <figure class="imz-gallery-card imz-g1">
+            <img src="images/black-white-front.jpeg"
+              alt="Front of black IMAZIGHN hoodie with white Amazigh logo"
+              loading="lazy">
+          </figure>
+
+          <figure class="imz-gallery-card imz-g2">
+            <img src="images/white-black-front.jpeg"
+              alt="Front of white IMAZIGHN hoodie with black Amazigh logo"
+              loading="lazy">
+          </figure>
+
+          <figure class="imz-gallery-card imz-g3">
+            <img src="images/black-color-front.jpeg"
+              alt="Front of black IMAZIGHN hoodie with colorful Amazigh logo"
+              loading="lazy">
+          </figure>
+
+          <figure class="imz-gallery-card imz-g4">
+            <img src="images/white-color-front.jpeg"
+              alt="Front of white IMAZIGHN hoodie with colorful Amazigh logo"
+              loading="lazy">
+          </figure>
+
+          <figure class="imz-gallery-card imz-g5">
+            <img src="images/black-white-back.jpeg"
+              alt="Back of black IMAZIGHN hoodie with white Amazigh logo"
+              loading="lazy">
+          </figure>
+
+          <figure class="imz-gallery-card imz-g6">
+            <img src="images/white-black-back.jpeg"
+              alt="Back of white IMAZIGHN hoodie with black Amazigh logo"
+              loading="lazy">
+          </figure>
+
+          <figure class="imz-gallery-card imz-g7">
+            <img src="images/black-color-back.jpeg"
+              alt="Back of black IMAZIGHN hoodie with colorful Amazigh logo"
+              loading="lazy">
+          </figure>
+
+          <figure class="imz-gallery-card imz-g8">
+            <img src="images/white-color-back.jpeg"
+              alt="Back of white IMAZIGHN hoodie with colorful Amazigh logo"
+              loading="lazy">
+          </figure>
+
+        </div>
+
+      </div>
+
+      <div class="imz-gallery-caption">
+        <span>IMAZIGHN</span>
+        <span>WEAR YOUR ROOTS</span>
+      </div>
+
+    </section>
+
+    <!-- COLLECTION SECTION -->
+    <section class="team-section collection-section" id="collection">
+
+      <div class="team-head">
+
+        <div>
+          <div class="eyebrow">
+            THE IMAZIGHN COLLECTION
+          </div>
+
+          <h2>
+            Wear your identity.<br>
+            <em>Own your roots.</em>
+          </h2>
+        </div>
+
+        <p>
+          Four designs. One identity.
+          Discover our Amazigh hoodies, made for those
+          who carry their heritage with pride.
+        </p>
+
+      </div>
+
+      <!-- PRODUCT CARDS -->
+      <div class="team-grid product-grid" id="teamGrid">
+
+        <article class="t-card product-card"
+          data-product="black-white">
+
+          <a href="#order"
+            class="product-image-link"
+            data-select-product="black-white">
+
+            <img src="images/black-white-front.jpeg"
+              alt="Black hoodie with white Amazigh symbol"
+              loading="lazy">
+
+            <span class="product-view">View product ↗</span>
+          </a>
+
+          <div class="t-meta product-meta">
+            <div class="nm">Black / White</div>
+            <div class="rl">Black hoodie · White Amazigh symbol</div>
+          </div>
+
+          <div class="product-info">
+            <div>
+              <h3>Black / White</h3>
+              <p>Classic collection</p>
+            </div>
+
+            <div class="product-price">
+              350 <small>MAD</small>
+            </div>
+          </div>
+
+          <button class="product-button"
+            type="button"
+            data-select-product="black-white">
+            Choose this design
+          </button>
+
+        </article>
+
+        <article class="t-card product-card"
+          data-product="white-black">
+
+          <a href="#order"
+            class="product-image-link"
+            data-select-product="white-black">
+
+            <img src="images/white-black-front.jpeg"
+              alt="White hoodie with black Amazigh symbol"
+              loading="lazy">
+
+            <span class="product-view">View product ↗</span>
+          </a>
+
+          <div class="t-meta product-meta">
+            <div class="nm">White / Black</div>
+            <div class="rl">White hoodie · Black Amazigh symbol</div>
+          </div>
+
+          <div class="product-info">
+            <div>
+              <h3>White / Black</h3>
+              <p>Classic collection</p>
+            </div>
+
+            <div class="product-price">
+              350 <small>MAD</small>
+            </div>
+          </div>
+
+          <button class="product-button"
+            type="button"
+            data-select-product="white-black">
+            Choose this design
+          </button>
+
+        </article>
+
+        <article class="t-card product-card"
+          data-product="black-color">
+
+          <a href="#order"
+            class="product-image-link"
+            data-select-product="black-color">
+
+            <img src="images/black-color-front.jpeg"
+              alt="Black hoodie with colorful Amazigh symbol"
+              loading="lazy">
+
+            <span class="product-view">View product ↗</span>
+          </a>
+
+          <div class="t-meta product-meta">
+            <div class="nm">Black / Colors</div>
+            <div class="rl">Black hoodie · Multicolor Amazigh symbol</div>
+          </div>
+
+          <div class="product-info">
+            <div>
+              <h3>Black / Colors</h3>
+              <p>Heritage collection</p>
+            </div>
+
+            <div class="product-price">
+              350 <small>MAD</small>
+            </div>
+          </div>
+
+          <button class="product-button"
+            type="button"
+            data-select-product="black-color">
+            Choose this design
+          </button>
+
+        </article>
+
+        <article class="t-card product-card"
+          data-product="white-color">
+
+          <a href="#order"
+            class="product-image-link"
+            data-select-product="white-color">
+
+            <img src="images/white-color-front.jpeg"
+              alt="White hoodie with colorful Amazigh symbol"
+              loading="lazy">
+
+            <span class="product-view">View product ↗</span>
+          </a>
+
+          <div class="t-meta product-meta">
+            <div class="nm">White / Colors</div>
+            <div class="rl">White hoodie · Multicolor Amazigh symbol</div>
+          </div>
+
+          <div class="product-info">
+            <div>
+              <h3>White / Colors</h3>
+              <p>Heritage collection</p>
+            </div>
+
+            <div class="product-price">
+              350 <small>MAD</small>
+            </div>
+          </div>
+
+          <button class="product-button"
+            type="button"
+            data-select-product="white-color">
+            Choose this design
+          </button>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- BRAND STORY -->
+    <section class="story-section" id="story">
+
+      <div class="story-content">
+
+        <div class="eyebrow">
+          MORE THAN A BRAND
+        </div>
+
+        <h2>
+          Our roots.<br>
+          <em>Our identity.</em>
+        </h2>
+
+        <p>
+          IMAZIGHN is more than clothing.
+          It is a connection to our roots,
+          our language and our culture.
+
+          Every piece carries a symbol of belonging.
+          Wear it with pride.
+        </p>
+
+        <a href="#collection" class="story-button">
+          Discover the collection ↗
+        </a>
+
+      </div>
+
+      <div class="story-symbol">
+        <img src="images/logo.png"
+          alt="IMAZIGHN Amazigh brand logo"
+          loading="lazy">
+      </div>
+
+    </section>
+
+    <!-- PRODUCT DETAILS -->
+    <section class="stats product-details">
+
+      <div class="stats-inner">
+
+        <h3>
+          Made to represent<br>
+          <em>your identity.</em>
+        </h3>
+
+        <div class="stat-block">
+          <div class="num">
+            <span>4</span>
+          </div>
+          <div class="lbl">Unique designs</div>
+        </div>
+
+        <div class="stat-block">
+          <div class="num">
+            <span>350</span>
+            <small>DH</small>
+          </div>
+          <div class="lbl">Price including delivery</div>
+        </div>
+
+        <div class="stat-block">
+          <div class="num">
+            <span>1</span>
+          </div>
+          <div class="lbl">Shared identity</div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ORDER SECTION -->
+    <section class="order-section" id="order">
+
+      <div class="order-heading">
+
+        <div class="eyebrow">
+          PLACE YOUR ORDER
+        </div>
+
+        <h2>
+          Find your style.<br>
+          <em>Make it yours.</em>
+        </h2>
+
+        <p>
+          Choose your hoodie, select your size
+          and tell us where to deliver it.
+        </p>
+
+      </div>
+
+      <div class="order-layout">
+
+        <form class="order-form" id="orderForm">
+
+          <!-- PRODUCT -->
+          <div class="form-group">
+
+            <label for="productSelect">
+              Choose your design
+            </label>
+
+            <select id="productSelect"
+              name="product"
+              required>
+
+              <option value="">Select a design</option>
+
+              <option value="black-white">
+                Black hoodie / White logo
+              </option>
+
+              <option value="white-black">
+                White hoodie / Black logo
+              </option>
+
+              <option value="black-color">
+                Black hoodie / Colorful logo
+              </option>
+
+              <option value="white-color">
+                White hoodie / Colorful logo
+              </option>
+
+            </select>
+
+          </div>
+
+          <!-- PRODUCT PREVIEW -->
+          <div class="selected-product-preview"
+            id="selectedProductPreview">
+
+            <div class="preview-image">
+              <img id="selectedFrontImage"
+                src="images/black-white-front.jpeg"
+                alt="Selected hoodie front view">
+              <span>FRONT</span>
+            </div>
+
+            <div class="preview-image">
+              <img id="selectedBackImage"
+                src="images/black-white-back.jpeg"
+                alt="Selected hoodie back view">
+              <span>BACK</span>
+            </div>
+
+          </div>
+
+          <!-- SIZE -->
+          <div class="form-group">
+
+            <label for="sizeSelect">
+              Select your size
+            </label>
+
+            <select id="sizeSelect"
+              name="size"
+              required>
+
+              <option value="">Choose size</option>
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+              <option value="XXL">XXL</option>
+
+            </select>
+
+          </div>
+
+          <!-- COLLECTION -->
+          <div class="form-group">
+
+            <label for="genderSelect">
+              Collection
+            </label>
+
+            <select id="genderSelect"
+              name="collection"
+              required>
+
+              <option value="">Choose collection</option>
+              <option value="men">Men</option>
+              <option value="women">Women</option>
+
+            </select>
+
+          </div>
+
+          <!-- QUANTITY -->
+          <div class="form-group">
+
+            <label for="quantitySelect">
+              Quantity
+            </label>
+
+            <select id="quantitySelect" name="quantity" required>
+              <option value="1" selected>1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+
+          </div>
+
+          <!-- CUSTOMER DETAILS -->
+          <div class="form-divider">
+            DELIVERY INFORMATION
+          </div>
+
+          <div class="form-group">
+
+            <label for="customerName">
+              Full name
+            </label>
+
+            <input type="text"
+              id="customerName"
+              name="customerName"
+              autocomplete="name"
+              placeholder="Enter your full name"
+              minlength="3"
+              maxlength="100"
+              required>
+
+          </div>
+
+          <div class="form-group">
+
+            <label for="customerPhone">
+              Phone number
+            </label>
+
+            <input type="tel"
+              id="customerPhone"
+              name="customerPhone"
+              autocomplete="tel"
+              placeholder="06XXXXXXXX"
+              inputmode="tel"
+              required>
+
+          </div>
+
+          <div class="form-group">
+
+            <label for="customerCity">
+              City
+            </label>
+
+            <input type="text"
+              id="customerCity"
+              name="customerCity"
+              autocomplete="address-level2"
+              placeholder="Your city"
+              required>
+
+          </div>
+
+          <div class="form-group">
+
+            <label for="customerAddress">
+              Full delivery address
+            </label>
+
+            <textarea id="customerAddress"
+              name="customerAddress"
+              autocomplete="street-address"
+              placeholder="Street, neighbourhood, building..."
+              rows="3"
+              required></textarea>
+
+          </div>
+
+          <div class="form-group">
+
+            <label for="customerNote">
+              Additional notes
+              <span class="optional">(Optional)</span>
+            </label>
+
+            <textarea id="customerNote"
+              name="customerNote"
+              placeholder="Any special delivery instructions?"
+              rows="3"></textarea>
+
+          </div>
+
+          <!-- ORDER SUMMARY -->
+          <div class="order-summary" id="orderSummary">
+
+            <div class="summary-row">
+              <span>Product</span>
+              <strong id="summaryProduct">
+                Black Hoodie — White Amazigh Logo
+              </strong>
+            </div>
+
+            <div class="summary-row">
+              <span>Size</span>
+              <strong id="summarySize">—</strong>
+            </div>
+
+            <div class="summary-row">
+              <span>Collection</span>
+              <strong id="summaryGender">—</strong>
+            </div>
+
+            <div class="summary-row">
+              <span>Quantity</span>
+              <strong id="summaryQuantity">1</strong>
+            </div>
+
+            <div class="summary-row">
+              <span>Product price</span>
+              <strong id="summaryPrice">350 DH</strong>
+            </div>
+
+            <div class="summary-row">
+              <span>Delivery</span>
+              <strong id="summaryShipping">Included</strong>
+            </div>
+
+            <div class="summary-total">
+              <span>Total</span>
+              <strong id="summaryTotal">350 DH</strong>
+            </div>
+
+          </div>
+
+          <!-- SUBMIT -->
+          <button type="submit"
+            class="submit-order"
+            id="submitOrder">
+
+            Review order & continue
+
+            <svg width="15" height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round">
+
+              <line x1="7" y1="17" x2="17" y2="7"/>
+              <polyline points="7 7 17 7 17 17"/>
+
+            </svg>
+
+          </button>
+
+          <p class="form-notice">
+            Your order details will be prepared in WhatsApp.
+            Your order is sent only after you press Send in WhatsApp.
+          </p>
+
+        </form>
+
+        <!-- ORDER SIDE INFORMATION -->
+        <aside class="order-aside">
+
+          <div class="aside-product-image">
+
+            <img src="images/black-color-back.jpeg"
+              alt="IMAZIGHN hoodie"
+              loading="lazy">
+
+          </div>
+
+          <div class="aside-caption">
+            <span>IMAZIGHN</span>
+            <h3>Wear your roots.</h3>
+            <p>
+              A symbol of culture.
+              A style of your own.
+            </p>
+          </div>
+
+        </aside>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contact">
+
+    <div class="footer-main">
+
+      <div class="footer-brand">
+
+        <a href="#home" class="logo">
+          <span class="logo-dot"></span>
+          IMAZIGHN
+        </a>
+
+        <p>
+          Wear your roots.
+          Represent your identity.
+        </p>
+
+      </div>
+
+      <div class="footer-links">
+
+        <h4>Explore</h4>
+
+        <a href="#home">Home</a>
+        <a href="#collection">Collection</a>
+        <a href="#story">Our identity</a>
+        <a href="#order">Order</a>
+
+      </div>
+
+      <div class="footer-links">
+
+        <h4>Contact</h4>
+
+        <a href="#contact">Instagram</a>
+        <a href="#contact">TikTok</a>
+
+        <a href="https://wa.me/212610067951"
+          target="_blank"
+          rel="noopener noreferrer">
+          WhatsApp
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <span>© 2026 IMAZIGHN. All rights reserved.</span>
+
+      <span>MADE WITH AMAZIGH PRIDE.</span>
+
+    </div>
+
+  </footer>
+
+  <!-- GSAP LIBRARIES -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- MAIN JAVASCRIPT -->
+  <script src="js/main.js" defer></script>
+
+</body>
+</html>
