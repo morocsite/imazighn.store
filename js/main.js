@@ -1,26 +1,22 @@
 
 /* ============================================================
    IMAZIGHN STORE
-   Main JavaScript
-   GSAP + ScrollTrigger + Products + WhatsApp Orders
+   COMPLETE MAIN JAVASCRIPT
+   GSAP + 3D + PARALLAX + PRODUCTS + WHATSAPP ORDERS
    ============================================================ */
 
 "use strict";
 
 
 /* ============================================================
-   01. STORE CONFIGURATION
+   01. GLOBAL CONFIGURATION
    ============================================================ */
 
 const IMAZIGHN = {
   name: "IMAZIGHN",
-
   currency: "MAD",
-
   price: 350,
-
   shipping: 0,
-
   whatsapp: "212610067951",
 
   sizes: ["S", "M", "L", "XL", "XXL"],
@@ -62,7 +58,7 @@ const IMAZIGHN = {
 
 
 /* ============================================================
-   02. DOM HELPERS
+   02. DOM ELEMENTS
    ============================================================ */
 
 const $ = (selector, parent = document) =>
@@ -71,25 +67,25 @@ const $ = (selector, parent = document) =>
 const $$ = (selector, parent = document) =>
   Array.from(parent.querySelectorAll(selector));
 
-
-/* ============================================================
-   03. DOM ELEMENTS
-   ============================================================ */
-
 const elements = {
   nav: $("#nav"),
-  menuToggle: $("#menuToggle"),
+  smallTeam: $("#smallTeam"),
+  bigResults: $("#bigResults"),
+  cardsRow: $("#cardsRow"),
+  subline: $("#subline"),
+
+  teamGrid: $("#teamGrid"),
 
   productSelect: $("#productSelect"),
+  preview: $("#selectedProductPreview"),
+  frontImage: $("#selectedFrontImage"),
+  backImage: $("#selectedBackImage"),
+
   sizeSelect: $("#sizeSelect"),
   genderSelect: $("#genderSelect"),
   quantitySelect: $("#quantitySelect"),
 
   orderForm: $("#orderForm"),
-  submitOrder: $("#submitOrder"),
-
-  frontImage: $("#selectedFrontImage"),
-  backImage: $("#selectedBackImage"),
 
   customerName: $("#customerName"),
   customerPhone: $("#customerPhone"),
@@ -97,34 +93,32 @@ const elements = {
   customerAddress: $("#customerAddress"),
   customerNote: $("#customerNote"),
 
-  orderSummary: $("#orderSummary")
+  orderSummary: $("#orderSummary"),
+  submitOrder: $("#submitOrder"),
+
+  menuToggle: $("#menuToggle")
 };
 
 
 /* ============================================================
-   04. GENERAL FUNCTIONS
+   03. GENERAL HELPERS
    ============================================================ */
 
 function formatPrice(value) {
   return `${Number(value).toLocaleString("fr-MA")} DH`;
 }
 
-
 function getProduct(key) {
   return IMAZIGHN.products[key] || null;
 }
 
-
 function getSelectedProduct() {
-  return getProduct(
-    elements.productSelect?.value || ""
-  );
+  if (!elements.productSelect) return null;
+  return getProduct(elements.productSelect.value);
 }
-
 
 function safeScrollTo(selector) {
   const target = $(selector);
-
   if (!target) return;
 
   target.scrollIntoView({
@@ -133,56 +127,40 @@ function safeScrollTo(selector) {
   });
 }
 
+function getQuantity() {
+  const quantity = Number(elements.quantitySelect?.value || 1);
 
-function setText(selector, value) {
-  const element = $(selector);
-
-  if (element) {
-    element.textContent = value;
-  }
+  return Number.isInteger(quantity) && quantity >= 1 && quantity <= 5
+    ? quantity
+    : 1;
 }
 
 
 /* ============================================================
-   05. INITIALIZATION
+   04. INITIAL PAGE SETUP
    ============================================================ */
 
 document.addEventListener("DOMContentLoaded", () => {
 
   initializeNavigation();
-
   initializeHeroAnimations();
-
   initializeHeroCards();
-
-  initializeScrollAnimations();
-
-  initializeCounters();
-
   initializeProductCards();
-
   initializeProductSelection();
-
   initializeOrderForm();
-
+  initializeScrollAnimations();
+  initializeCounters();
   initializeButtons();
-
   initializeImageFallbacks();
+  initializeFieldFeedback();
 
   updateOrderSummary();
-
-  console.info(
-    "%c IMAZIGHN STORE ",
-    "background:#111;color:#fff;padding:8px 14px;font-weight:bold;"
-  );
-
-  console.info("WhatsApp order system initialized.");
 
 });
 
 
 /* ============================================================
-   06. NAVIGATION
+   05. NAVIGATION
    ============================================================ */
 
 function initializeNavigation() {
@@ -199,10 +177,7 @@ function initializeNavigation() {
 
       menu.classList.toggle("active", isOpen);
 
-      menu.setAttribute(
-        "aria-expanded",
-        String(isOpen)
-      );
+      menu.setAttribute("aria-expanded", String(isOpen));
 
     });
 
@@ -211,13 +186,8 @@ function initializeNavigation() {
       link.addEventListener("click", () => {
 
         links.classList.remove("active");
-
         menu.classList.remove("active");
-
-        menu.setAttribute(
-          "aria-expanded",
-          "false"
-        );
+        menu.setAttribute("aria-expanded", "false");
 
       });
 
@@ -229,10 +199,7 @@ function initializeNavigation() {
 
     window.addEventListener("scroll", () => {
 
-      nav.classList.toggle(
-        "scrolled",
-        window.scrollY > 30
-      );
+      nav.classList.toggle("scrolled", window.scrollY > 30);
 
     }, { passive: true });
 
@@ -242,22 +209,44 @@ function initializeNavigation() {
 
 
 /* ============================================================
-   07. HERO ANIMATIONS
+   06. HERO INTRO ANIMATIONS
    ============================================================ */
 
 function initializeHeroAnimations() {
 
-  if (!window.gsap) return;
+  if (!window.gsap) {
+    console.warn("GSAP is not loaded.");
+    return;
+  }
 
   if (window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
   }
 
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
+  const reducedMotion =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (reducedMotion) return;
+  if (reducedMotion) {
+
+    gsap.set(
+      [
+        "#nav",
+        ".small-team .word > span",
+        ".big-results .letter",
+        "#subline",
+        ".card",
+        ".t-card",
+        ".stats-inner"
+      ],
+      {
+        opacity: 1,
+        y: 0,
+        scale: 1
+      }
+    );
+
+    return;
+  }
 
   gsap.set("#nav", {
     opacity: 0,
@@ -278,10 +267,27 @@ function initializeHeroAnimations() {
     y: 20
   });
 
-  gsap.set(".card", {
-    y: -500,
-    opacity: 0,
-    scale: 0.7
+  gsap.set(".t-card", {
+    opacity: 0
+  });
+
+  gsap.set(".stats-inner", {
+    opacity: 0
+  });
+
+  $$(".card").forEach(card => {
+
+    const rotation = parseFloat(card.dataset.rot) || 0;
+
+    card.dataset.restRot = rotation;
+
+    gsap.set(card, {
+      y: -500,
+      rotation: rotation + 25,
+      opacity: 0,
+      scale: 0.7
+    });
+
   });
 
   const intro = gsap.timeline({
@@ -301,7 +307,8 @@ function initializeHeroAnimations() {
     .to(".small-team .word > span", {
       y: "0%",
       duration: 0.9,
-      stagger: 0.08
+      stagger: 0.08,
+      ease: "power3.out"
     }, 0.3)
 
     .to(".big-results .letter", {
@@ -318,7 +325,7 @@ function initializeHeroAnimations() {
       scale: 1,
 
       rotation: (i, el) =>
-        parseFloat(el.dataset.rot) || 0,
+        parseFloat(el.dataset.restRot) || 0,
 
       duration: 1.1,
 
@@ -340,23 +347,25 @@ function initializeHeroAnimations() {
 
 
 /* ============================================================
-   08. FLOATING HERO CARDS
+   07. FLOATING HERO CARDS + PARALLAX + 3D HOVER
    ============================================================ */
 
 function initializeHeroCards() {
 
   if (!window.gsap) return;
 
+  const cards = $$(".card");
+
   if (window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches) return;
 
-  const cards = $$(".card");
+  /* FLOATING ANIMATION */
 
   cards.forEach((card, i) => {
 
     const rotation =
-      parseFloat(card.dataset.rot) || 0;
+      parseFloat(card.dataset.restRot) || 0;
 
     gsap.to(card, {
 
@@ -409,11 +418,8 @@ function initializeHeroCards() {
     ) * 2;
 
     if (!frameRequested) {
-
       frameRequested = true;
-
       requestAnimationFrame(updateParallax);
-
     }
 
   });
@@ -424,15 +430,11 @@ function initializeHeroCards() {
     my = 0;
 
     if (!frameRequested) {
-
       frameRequested = true;
-
       requestAnimationFrame(updateParallax);
-
     }
 
   });
-
 
   function updateParallax() {
 
@@ -457,7 +459,6 @@ function initializeHeroCards() {
     ) {
 
       frameRequested = true;
-
       requestAnimationFrame(updateParallax);
 
     }
@@ -525,7 +526,7 @@ function initializeHeroCards() {
 
 
 /* ============================================================
-   09. SCROLL ANIMATIONS
+   08. HERO SCROLL TRANSFORMATION + SECTION ANIMATIONS
    ============================================================ */
 
 function initializeScrollAnimations() {
@@ -538,11 +539,16 @@ function initializeScrollAnimations() {
 
   gsap.registerPlugin(ScrollTrigger);
 
+  /* HERO TRANSFORMATION */
+
   ScrollTrigger.create({
 
     trigger: ".hero",
+
     start: "top top",
+
     end: "bottom top",
+
     scrub: 0.8,
 
     onUpdate: self => {
@@ -550,21 +556,16 @@ function initializeScrollAnimations() {
       const progress = self.progress;
 
       gsap.set(".big-results", {
-
         scale: 1 + 0.15 * progress,
         opacity: 1 - 0.4 * progress
-
       });
 
       gsap.set(".small-team", {
-
         y: -60 * progress,
         opacity: Math.max(0, 1 - progress * 1.5)
-
       });
 
       const moves = [
-
         { x: -260, y: -40, rot: -25 },
         { x: -200, y: 20, rot: -18 },
         { x: -120, y: 80, rot: -10 },
@@ -573,22 +574,19 @@ function initializeScrollAnimations() {
         { x: 120, y: 80, rot: 12 },
         { x: 200, y: 20, rot: 22 },
         { x: 260, y: -40, rot: 28 }
-
       ];
 
       $$(".card").forEach((card, i) => {
 
         const move = moves[i];
-
         if (!move) return;
 
         const rest =
-          parseFloat(card.dataset.rot) || 0;
+          parseFloat(card.dataset.restRot) || 0;
 
         gsap.set(card, {
 
           x: move.x * progress,
-
           y: move.y * progress,
 
           rotation: rest + move.rot * progress
@@ -598,9 +596,7 @@ function initializeScrollAnimations() {
       });
 
       gsap.set("#subline", {
-
         opacity: Math.max(0, 1 - progress * 2)
-
       });
 
     }
@@ -608,61 +604,49 @@ function initializeScrollAnimations() {
   });
 
 
-  /* HEADINGS */
+  /* SECTION HEADINGS */
 
-  if ($(".team-head")) {
-
-    gsap.from(
-      ".eyebrow, .team-head h2, .team-head p",
-      {
-
-        opacity: 0,
-        y: 30,
-
-        duration: 0.9,
-        stagger: 0.1,
-
-        ease: "power3.out",
-
-        scrollTrigger: {
-          trigger: ".team-head",
-          start: "top 80%"
-        }
-
-      }
-    );
-
-  }
-
-
-  /* PRODUCTS */
-
-  if ($(".team-grid")) {
-
-    gsap.from(".t-card", {
-
+  gsap.from(
+    ".eyebrow, .team-head h2, .team-head p",
+    {
       opacity: 0,
-      y: 80,
-      scale: 0.92,
-
-      rotation: i => i % 2 === 0 ? -3 : 3,
-
-      duration: 1,
-      stagger: 0.08,
-
-      ease: "back.out(1.3)",
+      y: 30,
+      duration: 0.9,
+      stagger: 0.1,
+      ease: "power3.out",
 
       scrollTrigger: {
-        trigger: ".team-grid",
-        start: "top 82%"
+        trigger: ".team-head",
+        start: "top 80%"
       }
-
-    });
-
-  }
+    }
+  );
 
 
-  /* STORY */
+  /* PRODUCT CARDS */
+
+  gsap.from(".t-card", {
+
+    opacity: 0,
+    y: 80,
+    scale: 0.92,
+
+    rotation: i => i % 2 === 0 ? -3 : 3,
+
+    duration: 1,
+    stagger: 0.08,
+
+    ease: "back.out(1.3)",
+
+    scrollTrigger: {
+      trigger: ".team-grid",
+      start: "top 82%"
+    }
+
+  });
+
+
+  /* STORY REVEAL */
 
   if ($(".story-section")) {
 
@@ -670,7 +654,6 @@ function initializeScrollAnimations() {
 
       opacity: 0,
       y: 60,
-
       duration: 1,
       ease: "power3.out",
 
@@ -684,7 +667,7 @@ function initializeScrollAnimations() {
   }
 
 
-  /* STATS */
+  /* STATS REVEAL */
 
   if ($(".stats-inner")) {
 
@@ -707,7 +690,7 @@ function initializeScrollAnimations() {
   }
 
 
-  /* ORDER */
+  /* ORDER SECTION */
 
   if ($(".order-section")) {
 
@@ -734,7 +717,7 @@ function initializeScrollAnimations() {
 
 
 /* ============================================================
-   10. ANIMATED COUNTERS
+   09. ANIMATED COUNTERS
    ============================================================ */
 
 function initializeCounters() {
@@ -748,7 +731,6 @@ function initializeCounters() {
   const animateCounter = el => {
 
     const target = parseFloat(el.dataset.count);
-
     const span = $("span", el);
 
     if (!span || !Number.isFinite(target)) return;
@@ -758,6 +740,7 @@ function initializeCounters() {
     gsap.to(counter, {
 
       value: target,
+
       duration: 2,
       ease: "power2.out",
 
@@ -796,40 +779,28 @@ function initializeCounters() {
 
 
 /* ============================================================
-   11. PRODUCT CARDS
+   10. PRODUCT CARDS
    ============================================================ */
 
 function initializeProductCards() {
 
-  $$(".product-card").forEach(card => {
+  const cards = $$(".product-card");
 
-    const key = card.dataset.product;
+  cards.forEach((card, index) => {
 
     const button = $(".product-button", card);
+    if (!button) return;
 
-    const imageLink = $(".product-image-link", card);
+    button.addEventListener("click", () => {
 
-    if (button) {
+      const productKey =
+        card.dataset.product ||
+        Object.keys(IMAZIGHN.products)[index];
 
-      button.addEventListener("click", () => {
+      selectProduct(productKey);
+      safeScrollTo("#order");
 
-        selectProduct(key);
-
-        safeScrollTo("#order");
-
-      });
-
-    }
-
-    if (imageLink) {
-
-      imageLink.addEventListener("click", () => {
-
-        selectProduct(key);
-
-      });
-
-    }
+    });
 
   });
 
@@ -837,7 +808,7 @@ function initializeProductCards() {
 
 
 /* ============================================================
-   12. PRODUCT SELECTION
+   11. PRODUCT SELECTION
    ============================================================ */
 
 function initializeProductSelection() {
@@ -847,9 +818,7 @@ function initializeProductSelection() {
   if (!select) return;
 
   select.addEventListener("change", () => {
-
     selectProduct(select.value);
-
   });
 
   if (select.value && getProduct(select.value)) {
@@ -858,9 +827,10 @@ function initializeProductSelection() {
 
   } else {
 
-    selectProduct(
-      Object.keys(IMAZIGHN.products)[0]
-    );
+    const firstProduct =
+      Object.keys(IMAZIGHN.products)[0];
+
+    selectProduct(firstProduct);
 
   }
 
@@ -871,17 +841,18 @@ function selectProduct(productKey) {
 
   const product = getProduct(productKey);
 
-  if (!product) return;
+  if (!product) {
+    console.warn("Unknown IMAZIGHN product:", productKey);
+    return;
+  }
 
   if (elements.productSelect) {
     elements.productSelect.value = productKey;
   }
 
   updateProductPreview(product);
-
-  updateSelectedProductCard(productKey);
-
   updateOrderSummary();
+  updateSelectedProductCard(productKey);
 
   document.dispatchEvent(
     new CustomEvent("imazighn:product-change", {
@@ -896,7 +867,7 @@ function selectProduct(productKey) {
 
 
 /* ============================================================
-   13. PRODUCT PREVIEW
+   12. PRODUCT PREVIEW
    ============================================================ */
 
 function updateProductPreview(product) {
@@ -904,46 +875,50 @@ function updateProductPreview(product) {
   if (elements.frontImage) {
 
     elements.frontImage.src = product.front;
-
-    elements.frontImage.alt =
-      `${product.name} - Front`;
+    elements.frontImage.alt = `${product.name} - Front`;
 
   }
 
   if (elements.backImage) {
 
     elements.backImage.src = product.back;
+    elements.backImage.alt = `${product.name} - Back`;
 
-    elements.backImage.alt =
-      `${product.name} - Back`;
+  }
 
+  const frontLabel = $(".preview-front-label");
+  const backLabel = $(".preview-back-label");
+
+  if (frontLabel) frontLabel.textContent = "FRONT VIEW";
+  if (backLabel) backLabel.textContent = "BACK VIEW";
+
+  if (elements.preview) {
+    elements.preview.dataset.product = product.name;
   }
 
 }
 
 
 /* ============================================================
-   14. SELECTED PRODUCT CARD
+   13. SELECTED PRODUCT CARD STATE
    ============================================================ */
 
 function updateSelectedProductCard(productKey) {
 
-  $$(".product-card").forEach(card => {
+  $$(".product-card").forEach((card, index) => {
 
-    const selected =
-      card.dataset.product === productKey;
+    const key =
+      card.dataset.product ||
+      Object.keys(IMAZIGHN.products)[index];
+
+    const selected = key === productKey;
 
     card.classList.toggle("selected", selected);
 
     const button = $(".product-button", card);
 
     if (button) {
-
-      button.setAttribute(
-        "aria-pressed",
-        String(selected)
-      );
-
+      button.setAttribute("aria-pressed", String(selected));
     }
 
   });
@@ -952,7 +927,7 @@ function updateSelectedProductCard(productKey) {
 
 
 /* ============================================================
-   15. IMAGE FALLBACKS
+   14. IMAGE FALLBACKS
    ============================================================ */
 
 function initializeImageFallbacks() {
@@ -976,38 +951,32 @@ function initializeImageFallbacks() {
 
 
 /* ============================================================
-   16. ORDER FORM
+   15. ORDER FORM INITIALIZATION
    ============================================================ */
 
 function initializeOrderForm() {
 
   const form = elements.orderForm;
-
   if (!form) return;
 
   const fields = [
-
     elements.productSelect,
     elements.sizeSelect,
     elements.genderSelect,
     elements.quantitySelect,
-
     elements.customerName,
     elements.customerPhone,
     elements.customerCity,
     elements.customerAddress,
     elements.customerNote
-
   ];
 
   fields.filter(Boolean).forEach(field => {
 
     field.addEventListener("change", updateOrderSummary);
-
     field.addEventListener("input", updateOrderSummary);
 
   });
-
 
   if (elements.customerPhone) {
 
@@ -1018,48 +987,23 @@ function initializeOrderForm() {
 
   }
 
-
   form.addEventListener("submit", event => {
 
     event.preventDefault();
-
     handleOrderSubmission();
 
   });
-
-
-  /* FIELD FOCUS EFFECTS */
-
-  $$(".form-group input, .form-group select, .form-group textarea")
-    .forEach(field => {
-
-      field.addEventListener("focus", () => {
-
-        field.closest(".form-group")
-          ?.classList.add("focused");
-
-      });
-
-      field.addEventListener("blur", () => {
-
-        field.closest(".form-group")
-          ?.classList.remove("focused");
-
-      });
-
-    });
 
 }
 
 
 /* ============================================================
-   17. MOROCCAN PHONE VALIDATION
+   16. MOROCCAN PHONE VALIDATION
    ============================================================ */
 
 function validateMoroccanPhone() {
 
   const field = elements.customerPhone;
-
   if (!field) return false;
 
   const digits = field.value.replace(/\D/g, "");
@@ -1068,11 +1012,9 @@ function validateMoroccanPhone() {
     /^(0[5-7]\d{8}|212[5-7]\d{8})$/.test(digits);
 
   field.setCustomValidity(
-
     valid || digits.length === 0
       ? ""
       : "أدخل رقم هاتف مغربي صحيحاً."
-
   );
 
   return valid;
@@ -1081,65 +1023,71 @@ function validateMoroccanPhone() {
 
 
 /* ============================================================
-   18. ORDER SUMMARY
+   17. ORDER SUMMARY
    ============================================================ */
 
 function updateOrderSummary() {
 
   const product = getSelectedProduct();
-
   const summary = elements.orderSummary;
 
   if (!summary) return;
 
-  const size =
-    elements.sizeSelect?.value || "—";
+  const quantity = getQuantity();
 
-  const gender =
-    elements.genderSelect?.value || "—";
-
-  const quantity = Math.max(
-    1,
-    Number(elements.quantitySelect?.value || 1)
-  );
-
-  const productTotal = IMAZIGHN.price * quantity;
-
+  const unitPrice = IMAZIGHN.price;
+  const subtotal = unitPrice * quantity;
   const shipping = IMAZIGHN.shipping;
+  const total = subtotal + shipping;
 
-  const total = productTotal + shipping;
+  const productName =
+    product ? product.name : "لم يتم اختيار المنتج";
 
-  setText(
-    "#summaryProduct",
-    product?.name || "لم يتم اختيار المنتج"
-  );
+  const size = elements.sizeSelect?.value || "—";
+  const gender = elements.genderSelect?.value || "—";
 
-  setText("#summarySize", size);
+  const productNameElement = $("#summaryProduct", summary);
+  const sizeElement = $("#summarySize", summary);
+  const genderElement = $("#summaryGender", summary);
+  const quantityElement = $("#summaryQuantity", summary);
+  const priceElement = $("#summaryPrice", summary);
+  const shippingElement = $("#summaryShipping", summary);
+  const totalElement = $("#summaryTotal", summary);
 
-  setText("#summaryGender", gender);
+  if (productNameElement) {
+    productNameElement.textContent = productName;
+  }
 
-  setText("#summaryQuantity", String(quantity));
+  if (sizeElement) {
+    sizeElement.textContent = size;
+  }
 
-  setText(
-    "#summaryPrice",
-    formatPrice(productTotal)
-  );
+  if (genderElement) {
+    genderElement.textContent = gender;
+  }
 
-  setText(
-    "#summaryShipping",
-    shipping === 0 ? "Included" : formatPrice(shipping)
-  );
+  if (quantityElement) {
+    quantityElement.textContent = quantity;
+  }
 
-  setText(
-    "#summaryTotal",
-    formatPrice(total)
-  );
+  if (priceElement) {
+    priceElement.textContent = formatPrice(subtotal);
+  }
+
+  if (shippingElement) {
+    shippingElement.textContent =
+      shipping === 0 ? "Included" : formatPrice(shipping);
+  }
+
+  if (totalElement) {
+    totalElement.textContent = formatPrice(total);
+  }
 
 }
 
 
 /* ============================================================
-   19. COLLECT ORDER DATA
+   18. ORDER DATA
    ============================================================ */
 
 function collectOrderData() {
@@ -1149,10 +1097,7 @@ function collectOrderData() {
 
   const product = getProduct(productKey);
 
-  const quantity = Math.max(
-    1,
-    Number(elements.quantitySelect?.value || 1)
-  );
+  const quantity = getQuantity();
 
   const subtotal = IMAZIGHN.price * quantity;
 
@@ -1182,7 +1127,8 @@ function collectOrderData() {
 
       city: elements.customerCity?.value.trim() || "",
 
-      address: elements.customerAddress?.value.trim() || "",
+      address:
+        elements.customerAddress?.value.trim() || "",
 
       note: elements.customerNote?.value.trim() || ""
 
@@ -1206,7 +1152,7 @@ function collectOrderData() {
 
 
 /* ============================================================
-   20. ORDER VALIDATION
+   19. ORDER VALIDATION
    ============================================================ */
 
 function validateOrder(data) {
@@ -1214,15 +1160,15 @@ function validateOrder(data) {
   const errors = [];
 
   if (!data.product_key || !getProduct(data.product_key)) {
-    errors.push("Please select a hoodie design.");
+    errors.push("يرجى اختيار تصميم الهودي.");
   }
 
   if (!IMAZIGHN.sizes.includes(data.size)) {
-    errors.push("Please select your size.");
+    errors.push("يرجى اختيار المقاس.");
   }
 
   if (!["men", "women"].includes(data.gender)) {
-    errors.push("Please select your collection.");
+    errors.push("يرجى اختيار الفئة.");
   }
 
   if (
@@ -1230,25 +1176,25 @@ function validateOrder(data) {
     data.quantity < 1 ||
     data.quantity > 5
   ) {
-    errors.push("Please select a valid quantity.");
+    errors.push("يرجى اختيار كمية صحيحة.");
   }
 
   if (data.customer.name.length < 3) {
-    errors.push("Please enter your full name.");
+    errors.push("يرجى إدخال الاسم الكامل.");
   }
 
   const phone = data.customer.phone.replace(/\D/g, "");
 
   if (!/^(0[5-7]\d{8}|212[5-7]\d{8})$/.test(phone)) {
-    errors.push("Please enter a valid Moroccan phone number.");
+    errors.push("يرجى إدخال رقم هاتف مغربي صحيح.");
   }
 
   if (data.customer.city.length < 2) {
-    errors.push("Please enter your city.");
+    errors.push("يرجى إدخال المدينة.");
   }
 
   if (data.customer.address.length < 5) {
-    errors.push("Please enter your full delivery address.");
+    errors.push("يرجى إدخال عنوان التوصيل بالتفصيل.");
   }
 
   return errors;
@@ -1257,18 +1203,25 @@ function validateOrder(data) {
 
 
 /* ============================================================
-   21. CREATE WHATSAPP MESSAGE
+   20. WHATSAPP ORDER MESSAGE
    ============================================================ */
 
 function createWhatsAppMessage(data) {
 
-  const message = [
+  const collection =
+    data.gender === "men" ? "Men" : "Women";
+
+  return [
 
     "🟢 *NEW ORDER — IMAZIGHN*",
 
-    "━━━━━━━━━━━━━━━━━━",
+    "",
 
-    "*PRODUCT DETAILS*",
+    "Hello! I would like to confirm this order:",
+
+    "",
+
+    "📦 *PRODUCT DETAILS*",
 
     `Product: ${data.product_name}`,
 
@@ -1278,13 +1231,13 @@ function createWhatsAppMessage(data) {
 
     `Size: ${data.size}`,
 
-    `Collection: ${data.gender}`,
+    `Collection: ${collection}`,
 
     `Quantity: ${data.quantity}`,
 
-    "━━━━━━━━━━━━━━━━━━",
+    "",
 
-    "*CUSTOMER INFORMATION*",
+    "👤 *CUSTOMER INFORMATION*",
 
     `Name: ${data.customer.name}`,
 
@@ -1296,9 +1249,9 @@ function createWhatsAppMessage(data) {
 
     `Notes: ${data.customer.note || "None"}`,
 
-    "━━━━━━━━━━━━━━━━━━",
+    "",
 
-    "*PAYMENT SUMMARY*",
+    "💰 *ORDER SUMMARY*",
 
     `Unit price: ${formatPrice(data.price)}`,
 
@@ -1310,108 +1263,93 @@ function createWhatsAppMessage(data) {
         : formatPrice(data.shipping)
     }`,
 
-    `*TOTAL: ${formatPrice(data.total)}*`,
+    `TOTAL: ${formatPrice(data.total)}`,
 
-    "━━━━━━━━━━━━━━━━━━",
+    "",
 
-    "Thank you for choosing IMAZIGHN.",
+    "Thank you — IMAZIGHN"
 
-    "Wear your roots. ⵣ"
-
-  ];
-
-  return message.join("\n");
+  ].join("\n");
 
 }
 
 
 /* ============================================================
-   22. SEND ORDER TO WHATSAPP
-   ============================================================ */
-
-function openWhatsAppOrder(data) {
-
-  const message = createWhatsAppMessage(data);
-
-  const url =
-    `https://wa.me/${IMAZIGHN.whatsapp}?text=${encodeURIComponent(message)}`;
-
-  window.location.assign(url);
-
-}
-
-
-/* ============================================================
-   23. ORDER CONFIRMATION
+   21. ORDER SUBMISSION — WHATSAPP
    ============================================================ */
 
 function handleOrderSubmission() {
 
   const form = elements.orderForm;
-
   if (!form) return;
 
-  /* Browser validation */
+  /* Validate browser fields */
 
   if (!form.reportValidity()) return;
 
-  /* Collect information */
+  /* Collect order */
 
   const data = collectOrderData();
 
-  /* Validate information */
+  /* Validate order */
 
   const errors = validateOrder(data);
 
   if (errors.length) {
-
-    alert(
-      "Please correct the following:\n\n" +
-      errors.join("\n")
-    );
-
+    alert(errors.join("\n"));
     return;
-
   }
 
-  /* Confirmation details */
+  /* Build WhatsApp message */
 
-  const confirmation =
+  const message = createWhatsAppMessage(data);
 
-    "IMAZIGHN — ORDER CONFIRMATION\n\n" +
+  const whatsappURL =
+    "https://wa.me/" +
+    IMAZIGHN.whatsapp +
+    "?text=" +
+    encodeURIComponent(message);
 
-    "Product: " + data.product_name + "\n" +
+  /* Confirmation */
 
-    "Size: " + data.size + "\n" +
+  const confirmed = window.confirm(
 
-    "Quantity: " + data.quantity + "\n\n" +
+    "تأكيد طلب IMAZIGHN؟\n\n" +
 
-    "Customer: " + data.customer.name + "\n" +
+    `المنتج: ${data.product_name}\n` +
 
-    "City: " + data.customer.city + "\n\n" +
+    `المقاس: ${data.size}\n` +
 
-    "Total: " + formatPrice(data.total) + "\n\n" +
+    `الكمية: ${data.quantity}\n` +
 
-    "Do you want to continue to WhatsApp and send this order?";
+    `المجموع: ${formatPrice(data.total)}\n\n` +
 
+    "سيتم فتح WhatsApp لإرسال الطلب إلى المتجر.\n\n" +
 
-  const confirmed = window.confirm(confirmation);
+    "اضغط OK للتأكيد أو Cancel للإلغاء."
 
-  if (!confirmed) {
+  );
 
-    return;
+  if (!confirmed) return;
 
+  /* Prevent repeated clicks */
+
+  if (elements.submitOrder) {
+    elements.submitOrder.disabled = true;
+    elements.submitOrder.textContent = "Opening WhatsApp...";
   }
 
-  /* Continue to WhatsApp */
+  console.info("IMAZIGHN WhatsApp order:", data);
 
-  openWhatsAppOrder(data);
+  /* Open WhatsApp */
+
+  window.location.href = whatsappURL;
 
 }
 
 
 /* ============================================================
-   24. BUTTON INTERACTIONS
+   22. BUTTON INTERACTIONS
    ============================================================ */
 
 function initializeButtons() {
@@ -1435,11 +1373,17 @@ function initializeButtons() {
           { scale: 1 },
 
           {
+
             scale: 0.96,
+
             duration: 0.12,
+
             yoyo: true,
+
             repeat: 1,
+
             ease: "power2.inOut"
+
           }
 
         );
@@ -1449,31 +1393,27 @@ function initializeButtons() {
     });
 
 
-  /* HERO BUTTON */
+  /* HERO CTA */
 
   const heroButton = $(".arrow-pill");
 
   if (heroButton) {
 
     heroButton.addEventListener("click", () => {
-
       safeScrollTo("#collection");
-
     });
 
   }
 
 
-  /* NAV BUTTON */
+  /* NAV CTA */
 
   const navButton = $(".nav-cta");
 
   if (navButton) {
 
     navButton.addEventListener("click", () => {
-
       safeScrollTo("#collection");
-
     });
 
   }
@@ -1486,15 +1426,13 @@ function initializeButtons() {
   if (storyButton) {
 
     storyButton.addEventListener("click", () => {
-
       safeScrollTo("#order");
-
     });
 
   }
 
 
-  /* BIG TITLE HOVER */
+  /* BIG RESULTS LETTER ANIMATION */
 
   const bigResultsWrap = $(".big-results-wrap");
 
@@ -1532,7 +1470,33 @@ function initializeButtons() {
 
 
 /* ============================================================
-   25. GLOBAL STORE API
+   23. FORM FIELD VISUAL FEEDBACK
+   ============================================================ */
+
+function initializeFieldFeedback() {
+
+  $$(".form-group input, .form-group select, .form-group textarea")
+    .forEach(field => {
+
+      field.addEventListener("focus", () => {
+
+        field.closest(".form-group")?.classList.add("focused");
+
+      });
+
+      field.addEventListener("blur", () => {
+
+        field.closest(".form-group")?.classList.remove("focused");
+
+      });
+
+    });
+
+}
+
+
+/* ============================================================
+   24. GLOBAL PRODUCT API
    ============================================================ */
 
 window.IMAZIGHNStore = {
@@ -1540,6 +1504,8 @@ window.IMAZIGHNStore = {
   products: IMAZIGHN.products,
 
   price: IMAZIGHN.price,
+
+  whatsapp: IMAZIGHN.whatsapp,
 
   selectProduct,
 
@@ -1555,7 +1521,7 @@ window.IMAZIGHNStore = {
 
 
 /* ============================================================
-   26. INITIALIZATION COMPLETE
+   25. INITIALIZATION COMPLETE
    ============================================================ */
 
 console.info(
@@ -1564,5 +1530,9 @@ console.info(
 );
 
 console.info(
-  "WhatsApp ordering system ready."
+  "Store interface initialized successfully."
+);
+
+console.info(
+  "3D interactions, GSAP animations and WhatsApp orders are ready."
 );
