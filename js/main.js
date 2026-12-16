@@ -15,7 +15,7 @@
 const IMAZIGHN = {
   name: "IMAZIGHN",
   currency: "MAD",
-  price: 350,
+  price: 250,
   shipping: 0,
   whatsapp: "212610067951",
 
